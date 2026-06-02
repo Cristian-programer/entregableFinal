@@ -1,0 +1,235 @@
+/* Global design tokens */
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0F172A;
+  color: #0F1724;
+  --bg: #0F172A;
+  --surface: #1E293B;
+   --surface-dark: #111827;
+   --surface-card: #1E293B;
+     --text-light: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --surface-strong: #111827;
+  --primary: #0E7A52;
+  --primary-light: #12A06C;
+  --primary-dark: #082142;
+  --accent: #22D3EE;
+  --accent-strong: #38BDF8;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  
+  --success: #3BB273;
+  --warning: #F6A800;
+  --danger: #E53935;
+  --border: rgba(34, 211, 238, 0.12);
+  --shadow:
+  0 10px 30px rgba(0,0,0,.35);
+  --radius: 20px;
+}
+.page-title,
+.topbar h2,
+.admin-top h1,
+.table-row h4,
+.incident-card h3
+ {
+  color: #F8FAFC;
+}
+.field-group label {
+  color: #E2E8F0;
+}
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(14,122,82,.25) 0%,
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at top right,
+      rgba(34,211,238,.12) 0%,
+      transparent 25%
+    ),
+    #0F172A;
+
+  color: var(--text);
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  position: relative;
+}
+
+body::before {
+  content: "";
+
+  position: fixed;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      rgba(34,211,238,.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(34,211,238,.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+input,
+textarea,
+select {
+  outline: none;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.screen-shell {
+  min-height: 100vh;
+  width: 100%;
+  padding: 24px 16px 36px;
+  background: transparent;
+}
+
+.centered-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(230, 233, 238, 0.9);
+}
+
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.incident-modal{
+  background:#111827;
+
+  color:#F8FAFC;
+
+  width:min(800px,90vw);
+
+  max-height:90vh;
+
+  overflow-y:auto;
+
+  border-radius:24px;
+
+  padding:28px;
+
+  position:relative;
+
+  border:1px solid rgba(34,211,238,.15);
+
+  box-shadow:
+    0 0 40px rgba(34,211,238,.08),
+    0 20px 60px rgba(0,0,0,.45);
+}
+
+.modal-close{
+  position:absolute;
+
+  top:14px;
+  right:14px;
+
+  width:40px;
+  height:40px;
+
+  border-radius:50%;
+
+  border:none;
+
+  background:#1E293B;
+
+  color:#F8FAFC;
+
+  font-size:18px;
+  cursor:pointer;
+}
+.modal-close:hover{
+  background:#EF4444;
+}
+
+.modal-image{
+  width:100%;
+
+  max-height:400px;
+
+  object-fit:cover;
+
+  border-radius:18px;
+
+  border:1px solid rgba(34,211,238,.15);
+
+  margin:18px 0;
+}
+
+.modal-info{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.table-row:hover{
+  transform: translateY(-2px);
+}
+
+@media (min-width: 980px) {
+  .screen-shell {
+    padding: 32px 40px 40px;
+  }
+}
